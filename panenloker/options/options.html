@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>PanenLoker — Halaman Pengaturan &amp; Data Lowongan</title>
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>PanenLoker — Pengaturan &amp; Data Lowongan</h1>
+    <div class="export-actions">
+      <button id="exportCsvBtn" type="button" class="btn btn-primary">Ekspor CSV (UTF-8 BOM)</button>
+      <button id="exportJsonBtn" type="button" class="btn">Ekspor JSON</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="card">
+      <h2>1. Integrasi Google Sheets (Apps Script)</h2>
+      <div class="grid-2">
+        <div>
+          <label for="sheetsUrlInput">URL Web App Google Apps Script</label>
+          <input id="sheetsUrlInput" type="url" placeholder="https://script.google.com/macros/s/.../exec" />
+        </div>
+        <div>
+          <label for="activeSheetInput">Nama Sheet Aktif</label>
+          <input id="activeSheetInput" type="text" placeholder="Loker-Utama" />
+        </div>
+      </div>
+      <div class="row-actions">
+        <button id="saveSheetsBtn" type="button" class="btn">Simpan Pengaturan Sheets</button>
+        <button id="createNewSheetBtn" type="button" class="btn">Buat Sheet Baru</button>
+        <button id="syncAllNowBtn" type="button" class="btn btn-primary">Kirim seluruh data sekarang</button>
+      </div>
+      <p id="sheetsFeedback" class="feedback-text"></p>
+    </section>
+
+    <section class="card">
+      <h2>2. Notifikasi Telegram</h2>
+      <div class="grid-2">
+        <div>
+          <label for="botTokenInput">Bot Token (Disembunyikan)</label>
+          <input id="botTokenInput" type="password" placeholder="123456789:ABCdefGHIjklMNO..." />
+        </div>
+        <div>
+          <label for="chatIdInput">Chat ID</label>
+          <input id="chatIdInput" type="text" placeholder="Contoh: 987654321" />
+        </div>
+      </div>
+      <div class="row-actions">
+        <button id="detectChatIdBtn" type="button" class="btn">Deteksi Otomatis Chat ID</button>
+        <button id="testTelegramBtn" type="button" class="btn btn-primary">Kirim Pesan Uji</button>
+      </div>
+      <p id="telegramFeedback" class="feedback-text"></p>
+    </section>
+
+    <section class="card">
+      <h2>3. Perilaku Scroll, Simpan Manual &amp; Penimpaan Selector (JSON)</h2>
+      <div class="grid-4">
+        <label>Maks Scroll / Halaman <input id="maxScrollsInput" type="number" min="1" max="50" value="10" /></label>
+        <label>Maks Lowongan / Kata Kunci <input id="maxJobsInput" type="number" min="5" max="500" value="100" /></label>
+        <label><input id="injectSaveToggle" type="checkbox" checked /> Tampilkan Tombol "+ Simpan ke PanenLoker"</label>
+        <label><input id="dryRunToggle" type="checkbox" /> Mode Uji Coba (Dry Run — Lokal Saja)</label>
+      </div>
+      <div class="override-block">
+        <label for="selectorOverrideInput">Editor JSON Penimpaan Selector per Situs</label>
+        <textarea id="selectorOverrideInput" rows="4" placeholder='{"linkedin": {"jobCard": ["li[data-occludable-job-id]"]}}'></textarea>
+        <div class="row-actions">
+          <button id="saveBehaviorBtn" type="button" class="btn btn-primary">Simpan Perilaku &amp; Selector</button>
+          <button id="copyFirstCardHtmlBtn" type="button" class="btn">Salin HTML kartu pertama</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="row-between">
+        <h2>4. Tabel Data Lowongan (<span id="tableCount">0</span> baris)</h2>
+        <button id="clearAllJobsBtn" type="button" class="btn btn-danger">Kosongkan Semua Data</button>
+      </div>
+      <div class="filters-row">
+        <input id="searchQueryInput" type="search" placeholder="Cari judul, perusahaan, lokasi, kata kunci..." />
+        <select id="portalFilterSelect">
+          <option value="ALL">Semua Portal</option>
+        </select>
+        <select id="statusFilterSelect">
+          <option value="ALL">Semua Status</option>
+          <option value="Baru">Baru</option>
+          <option value="Dilamar">Dilamar</option>
+          <option value="Wawancara">Wawancara</option>
+          <option value="Ditolak">Ditolak</option>
+          <option value="Diterima">Diterima</option>
+        </select>
+      </div>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Judul Lowongan</th>
+              <th>Perusahaan</th>
+              <th>Lokasi</th>
+              <th>Portal</th>
+              <th>Kata Kunci</th>
+              <th>Status Lamaran</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="jobsTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="options.js"></script>
+</body>
+</html>

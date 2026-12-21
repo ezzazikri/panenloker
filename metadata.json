@@ -1,0 +1,6 @@
+{
+  "name": "PanenLoker — Ekstensi Pengumpul Lowongan Kerja Indonesia",
+  "description": "Ekstensi peramban WebExtensions Manifest V3 dan studio simulasi untuk mengumpulkan lowongan kerja dari 12 portal Indonesia ke penyimpanan lokal, Google Sheets, dan Telegram.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

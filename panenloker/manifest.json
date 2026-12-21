@@ -1,0 +1,74 @@
+{
+  "manifest_version": 3,
+  "name": "PanenLoker — Pengumpul Lowongan Kerja Indonesia",
+  "version": "2.0.0",
+  "description": "Kumpulkan lowongan kerja dari 12 portal Indonesia ke penyimpanan lokal, Google Sheets, dan Telegram secara otomatis maupun manual.",
+  "permissions": [
+    "storage",
+    "tabs",
+    "alarms",
+    "scripting"
+  ],
+  "host_permissions": [
+    "*://*.linkedin.com/*",
+    "*://*.glints.com/*",
+    "*://*.jobstreet.com/*",
+    "*://*.jobstreet.co.id/*",
+    "*://*.kalibrr.com/*",
+    "*://*.loker.id/*",
+    "*://*.indeed.com/*",
+    "*://*.karir.com/*",
+    "*://*.jobs.id/*",
+    "*://*.urbanhire.com/*",
+    "*://*.topkarir.com/*",
+    "*://*.dealls.com/*",
+    "*://*.jooble.org/*",
+    "https://script.google.com/*",
+    "https://script.googleusercontent.com/*",
+    "https://api.telegram.org/*"
+  ],
+  "background": {
+    "service_worker": "background/background.js",
+    "scripts": ["background/background.js"],
+    "type": "module"
+  },
+  "action": {
+    "default_title": "PanenLoker",
+    "default_popup": "popup/popup.html"
+  },
+  "options_ui": {
+    "page": "options/options.html",
+    "open_in_tab": true
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.linkedin.com/*",
+        "*://*.glints.com/*",
+        "*://*.jobstreet.com/*",
+        "*://*.jobstreet.co.id/*",
+        "*://*.kalibrr.com/*",
+        "*://*.loker.id/*",
+        "*://*.indeed.com/*",
+        "*://*.karir.com/*",
+        "*://*.jobs.id/*",
+        "*://*.urbanhire.com/*",
+        "*://*.topkarir.com/*",
+        "*://*.dealls.com/*",
+        "*://*.jooble.org/*"
+      ],
+      "js": [
+        "registry/sites.js",
+        "content/adapters/linkedin.js",
+        "content/content-script.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "panenloker@id.jobharvester.ext",
+      "strict_min_version": "115.0"
+    }
+  }
+}

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>PanenLoker — Kendali Sesi</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header class="header">
+    <div>
+      <h1>PanenLoker</h1>
+      <p class="subtitle">Pengumpul Lowongan 12 Portal Indonesia</p>
+    </div>
+    <button id="openOptionsBtn" type="button" class="link-btn">Halaman Data &amp; Pengaturan</button>
+  </header>
+
+  <main class="container">
+    <div class="field-group">
+      <label for="keywordsInput">Kata Kunci (satu per baris)</label>
+      <textarea id="keywordsInput" rows="3" placeholder="it support&#10;data analyst&#10;frontend developer"></textarea>
+    </div>
+
+    <div class="field-group">
+      <label for="locationInput">Lokasi</label>
+      <input id="locationInput" type="text" placeholder="Medan, Jakarta, Remote" />
+    </div>
+
+    <div class="field-group">
+      <div class="row-between">
+        <label>Pilih Situs (<span id="selectedSitesCount">2</span>/12 terpilih)</label>
+        <div class="inline-actions">
+          <button id="selectAllSitesBtn" type="button" class="text-btn">Pilih Semua</button>
+          <button id="clearSitesBtn" type="button" class="text-btn">Kosongkan</button>
+        </div>
+      </div>
+      <div id="sitesGrid" class="sites-grid"></div>
+    </div>
+
+    <div class="field-group">
+      <label>Jeda Scroll Acak (detik, minimum 2)</label>
+      <div class="delay-row">
+        <div>
+          <span>Minimum</span>
+          <input id="minDelayInput" type="number" min="2" max="60" value="4" />
+        </div>
+        <div>
+          <span>Maksimum</span>
+          <input id="maxDelayInput" type="number" min="2" max="60" value="6" />
+        </div>
+      </div>
+      <p id="delayError" class="error-msg" hidden></p>
+    </div>
+
+    <div class="session-controls">
+      <button id="startBtn" type="button" class="btn btn-primary">Mulai</button>
+      <button id="pauseBtn" type="button" class="btn" disabled>Jeda</button>
+      <button id="resumeBtn" type="button" class="btn" disabled>Lanjut</button>
+      <button id="stopBtn" type="button" class="btn btn-danger" disabled>Stop</button>
+    </div>
+
+    <div class="progress-box">
+      <div class="row-between">
+        <span id="progressText">Tugas 0 dari 0 — 0%</span>
+        <span id="sessionStatusText">Status: idle</span>
+      </div>
+      <div class="progress-track">
+        <div id="progressBar" class="progress-fill" style="width: 0%"></div>
+      </div>
+    </div>
+
+    <div class="data-actions">
+      <button id="syncSheetsBtn" type="button" class="btn">Kirim ke Sheets</button>
+      <button id="downloadCsvBtn" type="button" class="btn">Unduh CSV</button>
+    </div>
+
+    <section class="recent-section">
+      <h2>Lowongan Tersimpan Terbaru (<span id="totalJobsCount">0</span>)</h2>
+      <ul id="recentJobsList" class="recent-list"></ul>
+    </section>
+  </main>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>
